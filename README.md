@@ -10,7 +10,9 @@
 
 ## Screenshots
 
-> _Add screenshots here after first build_
+| Library | Search | Stats | Import |
+|---|---|---|---|
+| ![Library](assets/screenshots/main.png) | ![Search](assets/screenshots/search.png) | ![Stats](assets/screenshots/stats.png) | ![Import](assets/screenshots/import.png) |
 
 ---
 
