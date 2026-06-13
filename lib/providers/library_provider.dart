@@ -4,6 +4,7 @@ import '../models/book.dart';
 import '../models/search_result.dart';
 import '../services/database_service.dart';
 import '../services/api/book_search_service.dart';
+import 'package:csv/csv.dart';
 
 enum AddResult { added, duplicate }
 
@@ -166,6 +167,33 @@ class LibraryProvider extends ChangeNotifier {
     if (newBooks.isNotEmpty) _enrichBooks(newBooks);
 
     return inserted;
+  }
+
+  /// Exports library + wishlist to a CSV file in the app's documents directory.
+  /// Returns the file path on success.
+  String exportToCsvString() {
+    final rows = <List<dynamic>>[
+      ['Title', 'Author', 'Collection', 'Rating', 'Start Date', 'Finish Date',
+       'ISBN', 'Year', 'Genres', 'Notes', 'Quotes'],
+    ];
+
+    for (final book in [..._library, ..._wishlist]) {
+      rows.add([
+        book.title,
+        book.author,
+        book.collection.name,
+        book.rating,
+        book.startDate ?? '',
+        book.finishDate ?? '',
+        book.isbn,
+        book.year,
+        book.genres.join('; '),
+        book.notes.map((n) => n.text).join(' | '),
+        book.quotes.join(' | '),
+      ]);
+    }
+
+    return const ListToCsvConverter().convert(rows);
   }
 
   Future<void> _enrichBooks(List<Book> books) async {

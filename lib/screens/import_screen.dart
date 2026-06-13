@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 import '../providers/library_provider.dart';
 import '../services/import_service.dart';
 import '../constants/theme.dart';
+import 'dart:convert';
+import 'package:file_picker/file_picker.dart';
+import 'dart:typed_data';
 
 class ImportScreen extends StatefulWidget {
   const ImportScreen({super.key});
@@ -70,8 +73,33 @@ class _ImportScreenState extends State<ImportScreen> {
         appBar: AppBar(
           backgroundColor: kSurface,
           surfaceTintColor: Colors.transparent,
-          title: Text('Import Books', style: serifStyle(size: 22, weight: FontWeight.w700)),
+          title: Text('Backup & Restore', style: serifStyle(size: 22, weight: FontWeight.w700)),
           actions: [
+            IconButton(
+              icon: const Icon(Icons.download_outlined, color: kPrimary),
+              tooltip: 'Export library',
+              onPressed: () async {
+                final provider = context.read<LibraryProvider>();
+                if (provider.library.isEmpty && provider.wishlist.isEmpty) {
+                  _showSnack('Nothing to export yet');
+                  return;
+                }
+
+                final csv  = provider.exportToCsvString();
+                final name = 'folio_backup_${DateTime.now().millisecondsSinceEpoch}.csv';
+
+                try {
+                  await FilePicker.platform.saveFile(
+                    dialogTitle: 'Save Folio backup',
+                    fileName: name,
+                    bytes: Uint8List.fromList(utf8.encode(csv)),
+                  );
+                  _showSnack('Backup saved');
+                } catch (e) {
+                  _showSnack('Save failed. Please try again.');
+                }
+              },
+            ),
             IconButton(
               icon: const Icon(Icons.delete_sweep_outlined, color: kDanger),
               tooltip: 'Clear all books',

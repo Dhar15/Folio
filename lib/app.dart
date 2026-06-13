@@ -54,9 +54,9 @@ class _RootShellState extends State<_RootShell> {
               label:         'Library',
             ),
             NavigationDestination(
-              icon:          Icon(Icons.search_outlined),
-              selectedIcon:  Icon(Icons.search, color: kPrimary),
-              label:         'Search',
+              icon:          Icon(Icons.add_circle_outline),
+              selectedIcon:  Icon(Icons.add_circle, color: kPrimary),
+              label:         'Add',
             ),
             NavigationDestination(
               icon:          Icon(Icons.bar_chart_outlined),
